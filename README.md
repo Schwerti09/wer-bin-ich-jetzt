@@ -23,7 +23,7 @@ Danach den aktuellen Branch, Commit, vorhandene Änderungen, betroffene Quellcod
 | 6 Personas, 3 davon mit vorab erstellter Beispielauswertung | data/demo.json |
 | Live-Auswertung (Claude) mit Validator | netlify/functions/auswerten.mjs → /api/auswerten |
 | Regel-Checks | node tests/regeln.mjs |
-| Automatische Syntax-, JSON- und Regeltests | .github/workflows/quality.yml (GitHub Actions) |
+| Manuell startbare Syntax-, JSON- und Regeltests | .github/workflows/quality.yml (GitHub Actions; kein automatischer Push-/PR-Start) |
 | Projektzielbild 2035 und Monetarisierung | MASTERPLAN_2035_MONETARISIERUNG.md |
 | Phase-A-Bestandsaufnahme und Sicherheits-Backlog | PHASE_A_AUDIT.md |
 | Agentenregeln und Projektgedächtnis | AGENTS.md, cpt.md |
