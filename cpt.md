@@ -280,3 +280,15 @@ Jeder Agent ergänzt diesen Abschnitt am Ende seiner Arbeit, ohne die vorherige 
 - Einschränkung: Das ist ein isolierter V8-Lauf mit simuliertem Dateizugriff, kein vollständiger Aufruf von `node tests/regeln.mjs` in einer lokalen Node-/Netlify-CLI-Umgebung. Der GitHub-Actions-Workflow hat für den Branch weiterhin keinen Lauf zurückgegeben. Netlify-Liveverhalten bleibt ungeprüft.
 - Branch-HEAD vor dieser Aktualisierung: `47a49be567981a4db201432c71f23ab225b77ad1`. `main` bleibt auf `ce3baaeb2d557f09b0b5a2464ff587731bec5137`; kein Produktions-Deploy ausgelöst.
 - Nächster konkreter Schritt: Node-22-Testlauf im tatsächlichen Repository-Arbeitsverzeichnis verifizieren; danach Paket zur Freigabe und einmaligen Übernahme nach `main` vorlegen.
+
+
+### GitHub-Workflow auf Wunsch des Projektinhabers deaktiviert — 11.12.2026
+- Anlass: Der GitHub-Actions-Workflow funktionierte nicht zuverlässig und löste wiederholt E-Mail-Benachrichtigungen aus.
+- Datei: `.github/workflows/quality.yml` auf `hardening/phase-a-bundle`.
+- Änderung: Automatische Trigger `push` und `pull_request` entfernt. Übrig bleibt ausschließlich `workflow_dispatch`; der Workflow startet damit nur noch bei einem manuellen Start in GitHub Actions.
+- Die Prüfschritte bleiben in der Datei erhalten, werden aber nicht mehr automatisch ausgeführt.
+- README angepasst: kennzeichnet die Prüfungen jetzt ausdrücklich als manuell startbar und ohne automatischen Push-/PR-Start.
+- Verifiziert: Workflow-Datei nach dem Commit erneut von GitHub gelesen; Inhalt zeigt nur noch `workflow_dispatch`.
+- Commit der Workflow-Änderung: `3465cdffec956262fdf12d79ae77bfc76e3f0b5b`. README-Dokumentationscommit: `3821ca9ffd2f4b69f323ab6ed0d6030bd8a6c779`.
+- Kein Merge nach `main`, kein Netlify-Deploy ausgelöst.
+- Nächster konkreter Schritt: Vollständigen Branch mit Node.js 22 lokal testen. Dafür wird ein ZIP des Branches benötigt oder eine lokale Projektkopie, auf der die Node-Befehle ausgeführt werden können. Danach verbleibende Phase-A-Punkte abarbeiten und erst nach Freigabe gemeinsam übernehmen.
