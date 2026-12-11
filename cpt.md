@@ -292,3 +292,16 @@ Jeder Agent ergänzt diesen Abschnitt am Ende seiner Arbeit, ohne die vorherige 
 - Commit der Workflow-Änderung: `3465cdffec956262fdf12d79ae77bfc76e3f0b5b`. README-Dokumentationscommit: `3821ca9ffd2f4b69f323ab6ed0d6030bd8a6c779`.
 - Kein Merge nach `main`, kein Netlify-Deploy ausgelöst.
 - Nächster konkreter Schritt: Vollständigen Branch mit Node.js 22 lokal testen. Dafür wird ein ZIP des Branches benötigt oder eine lokale Projektkopie, auf der die Node-Befehle ausgeführt werden können. Danach verbleibende Phase-A-Punkte abarbeiten und erst nach Freigabe gemeinsam übernehmen.
+
+### Lokaler Node-22-Testlauf mit bereitgestelltem Branch-ZIP — 11.12.2026
+- Auftrag: Den vollständigen ZIP-Arbeitsstand lokal mit der tatsächlichen Node-Laufzeit testen.
+- Quelle: Vom Projektinhaber bereitgestelltes Archiv `wer-bin-ich-jetzt-hardening-phase-a-bundle.zip`; entpackte Projektstruktur vollständig vorhanden.
+- Laufzeit: Node.js v22.16.0.
+- Ergebnis: `node tests/regeln.mjs` — Exit-Code 0, Ausgabe `✓ Alle Regel-Checks grün`.
+- Ergebnis: `node --check assets/app.js`, `node --check netlify/functions/auswerten.mjs`, `node --check tests/regeln.mjs` — alle erfolgreich.
+- Ergebnis: `data/facts.json` und `data/demo.json` — beide erfolgreich als JSON geparst.
+- Damit ist der zuvor noch offene tatsächliche lokale Node-Testlauf für den bereitgestellten ZIP-Stand erledigt. Die frühere V8-Prüfung war nur eine Zwischenprüfung und wird durch diesen lokalen Lauf ergänzt.
+- Nicht geprüft: Live-KI-Anfrage, Netlify-Deploy und Aktivierung des Rate-Limits im Deploy-Log, Netlify-/Anthropic-Kontoeinstellungen und Budgets, Browser-/Mobiltests, Penetrationstest sowie rechtliche Vollständigkeit von Impressum/Datenschutz.
+- Workflow: `.github/workflows/quality.yml` bleibt ausschließlich manuell startbar (`workflow_dispatch`); keine automatischen Push-/PR-Trigger.
+- Deployment: kein Merge nach `main`, kein Netlify-Deploy ausgelöst.
+- Nächster Schritt: verbleibende Laufzeit-, Datenschutz- und Browserprüfungen im gebündelten Abschlussreview behandeln; erst danach das Paket zur Freigabe vorlegen.
