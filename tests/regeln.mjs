@@ -68,6 +68,6 @@ try {
   if (result.aufgaben.kann_ki_heute_uebernehmen[0].evidenz !== "einschaetzung") bad("Berufsprognose wurde als Aufgaben-Automatisierungsbeleg akzeptiert");
 } catch (e) { bad("Server-Validator-Regressionstest fehlgeschlagen: " + e.message); }
 
-if (!/rateLimit:\\s*\\{\\s*windowLimit:\\s*5/.test(fn)) bad("Netlify-Rate-Limit fehlt");
-if (!/MAX_BODY_BYTES\\s*=\\s*8192/.test(fn) || !/readLimitedBody/.test(fn)) bad("Serverseitige Request-Byte-Grenze fehlt");
-if (!/normalizeQuote/.test(fn) || /slice\\(0,\\s*25\\)/.test(fn)) bad("Strikte vollständige Zitatprüfung fehlt");
+if (!/rateLimit:\s*\{\s*windowLimit:\s*5/.test(fn)) bad("Netlify-Rate-Limit fehlt");
+if (!/MAX_BODY_BYTES\s*=\s*8192/.test(fn) || !/readLimitedBody/.test(fn)) bad("Serverseitige Request-Byte-Grenze fehlt");
+if (!/normalizeQuote/.test(fn) || /slice\(0,\s*25\)/.test(fn)) bad("Strikte vollständige Zitatprüfung fehlt");
