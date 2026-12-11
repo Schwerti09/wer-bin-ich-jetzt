@@ -29,6 +29,10 @@ Danach den aktuellen Branch, Commit, vorhandene Änderungen, betroffene Quellcod
 
 Die Beispiele laufen ohne Server und ohne API-Key. Eigene Eingaben brauchen die Live-Auswertung.
 
+## Deployment-Regel
+
+Änderungen werden auf einem Arbeits-Branch gesammelt. Keine Zwischen-Deployments oder unnötigen Deploy-Previews. Erst nach vollständiger Umsetzung, Prüfung und Freigabe wird das gesamte Paket gemeinsam nach `main` übernommen und einmal produktiv deployed.
+
 ## Deploy auf Netlify
 
 1. Netlify → Add new site → Import from GitHub → dieses Repo wählen. Build-Command leer lassen, Publish directory .
