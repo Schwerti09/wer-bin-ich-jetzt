@@ -41,10 +41,10 @@ Verbindliche Details stehen in CLAUDE.md und AGENTS.md. Bei jeder Änderung müs
 
 - Hauptbranch: main.
 - Der Projektcode wurde zuvor aus dem ZIP-Archiv in seiner ursprünglichen Struktur übernommen.
-- Letzter bekannter Commit vor diesem Agenten-Gedächtnis-Auftrag: `2b07c2556de7db9959458053548971a1b3f7f8dd` — „Add 2035 design and monetization masterplan“.
-- Darin wurde MASTERPLAN_2035_MONETARISIERUNG.md ergänzt.
-- Die Website selbst wurde durch diesen Masterplan-Commit nicht visuell umgebaut.
-- Bei jeder neuen Aufgabe den tatsächlichen Branch und HEAD erneut bei GitHub prüfen. Dieser Stand kann sich ändern.
+- Letzter verifizierter HEAD zu Beginn der Phase-A-Prüfung: `00ef09bf84c0b0425848314ee915e63193897133` auf `main`.
+- Danach wurden der Phase-A-Prüfbericht angelegt und präzisiert sowie in README verlinkt; die Dokumentationscommits sind `dca3619c55a5b1c380fb23141678d724cfbdab1a`, `9c059b4a04d02a11221a2610d7a04401ed0ceb4d` und `655287e6562b82e6dfebcae3e8046367f1381ddb`.
+- Durch diese Phase-A-Aufgabe wurde kein Produktcode geändert; die Website wurde nicht visuell umgebaut.
+- Vor jeder neuen Aufgabe den tatsächlichen Branch und HEAD erneut bei GitHub prüfen. Der finale CPT-Update-Commit dieser Übergabe folgt auf `655287e6562b82e6dfebcae3e8046367f1381ddb`.
 
 ### Was bereits funktioniert bzw. im Code vorhanden ist
 
@@ -187,14 +187,7 @@ Vor Preisen und Wachstumsaussagen zuerst messen:
 
 ## 8. Nächste konkrete Aufgabe
 
-**Empfohlener nächster Schritt:** Phase A als technische Bestandsaufnahme und Sicherheits-/Vertrauens-Backlog konkretisieren, ohne bereits das Design oder die Website umzubauen.
-
-Dazu:
-1. Aktuellen Code und Tests frisch prüfen.
-2. Platzhalter im Impressum/Datenschutz und tatsächlichen Datenfluss dokumentieren.
-3. Rate-Limit und Kostenkontrolle der Netlify-Funktion planen.
-4. Bestehende Funktionalität als Regression-Checkliste festhalten.
-5. Danach Phase B in klar getrennte Design-/Frontend-Aufgaben zerlegen.
+**Empfohlener nächster Schritt:** Das erste Phase-A-Härtungspaket umsetzen: Datenschutzaussagen korrigieren, Zitatprüfung samt Regressionstest reparieren und den öffentlichen KI-Endpunkt mit Request-Größe, Rate-Limit sowie Kosten- und Laufzeitgrenzen absichern. Das Impressum kann erst vollständig werden, wenn der Betreiber die korrekten Anbieter- und Kontaktdaten liefert.
 
 Der Auftraggeber kann die Reihenfolge jederzeit ändern. Bei einer ausdrücklichen neuen Anweisung wird die gewünschte Priorität angepasst.
 
@@ -210,6 +203,18 @@ Jeder Agent ergänzt diesen Abschnitt am Ende seiner Arbeit, ohne die vorherige 
 - Geänderte Produktdateien: keine Website-Codeänderung; nur Agentenregeln, Projektgedächtnis und Einstiegshinweise.
 - Tests: In diesem Dokumentationsschritt nicht erneut ausgeführt, da keine Produktlogik geändert wurde.
 - Nächster Schritt: Phase A — technische Bestandsaufnahme und Sicherheits-/Vertrauens-Backlog konkretisieren.
+
+
+### Phase-A-Abschluss — 11.12.2026
+- Auftrag: Phase A aus dem Masterplan als technische Bestandsaufnahme und Sicherheits-/Vertrauens-Backlog konkretisieren.
+- Erledigt: `PHASE_A_AUDIT.md` erstellt und mit Prioritäten P0/P1/P2 ergänzt; in `README.md` verlinkt.
+- Branch: `main`. Ausgangs-HEAD dieser Prüfung: `00ef09bf84c0b0425848314ee915e63193897133`; Dokumentationscommits vor diesem CPT-Update: `dca3619c55a5b1c380fb23141678d724cfbdab1a`, `9c059b4a04d02a11221a2610d7a04401ed0ceb4d`, `655287e6562b82e6dfebcae3e8046367f1381ddb`.
+- Geänderte Dateien in dieser Phase: `PHASE_A_AUDIT.md`, `README.md`, dieses `cpt.md`. Keine Produktdatei geändert.
+- Tests mit Node.js v22.16.0: `node tests/regeln.mjs` grün; `node --check assets/app.js` grün; `node --check netlify/functions/auswerten.mjs` grün; beide JSON-Dateien parsebar.
+- Zusatzprüfung: Der Zitatvalidator akzeptiert reproduzierbar einen erfundenen Zitat-Endteil, wenn nur die ersten 25 Zeichen passen. Dieser Fehler ist im Prüfbericht dokumentiert.
+- Wichtige offene Punkte: pauschale „Wir speichern sie nicht“-Aussage passt nicht zur dokumentierten Provider-Verarbeitung; Impressumsplatzhalter; kein Rate-Limit/Kostenlimit; Request-Byte-Grenze fehlt; Aufgaben-Automatisierung und Berufsprognose sind in einzelnen Demo-Fakten nicht sauber getrennt; KI-Ausgabevalidierung ausbauen.
+- Nicht geprüft: Live-Deployment, Netlify-Tarif/Logs/Settings, Anthropic-Vertrag/Workspace, reale API-Anfrage, mobile Browserprüfung und lokaler Arbeitsbaum des Projektinhabers.
+- Nächster konkreter Schritt: erstes Phase-A-Härtungspaket umsetzen (Datenschutzaussagen, strikte Zitatprüfung mit Regressionstest, Request-Größe, Rate-Limit sowie Kosten-/Laufzeitgrenzen). Impressumsangaben erst nach Bereitstellung echter Betreiberinformationen ergänzen.
 
 ### Vorlage für die nächste Übergabe
 - Datum:
@@ -230,4 +235,5 @@ Jeder Agent ergänzt diesen Abschnitt am Ende seiner Arbeit, ohne die vorherige 
 - cpt.md — dieses Projektgedächtnis und die Übergabe.
 - CLAUDE.md — Projektregeln und Evidenzregeln.
 - MASTERPLAN_2035_MONETARISIERUNG.md — vollständiges Zielbild und Geschäftsmodell.
+- PHASE_A_AUDIT.md — technische Bestandsaufnahme, verifizierte Prüfergebnisse und priorisierter Sicherheits-/Vertrauens-Backlog.
 - README.md — Setup, Tests und Deployment.
