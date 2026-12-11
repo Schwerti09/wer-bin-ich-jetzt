@@ -205,10 +205,11 @@ Jeder Agent ergänzt diesen Abschnitt am Ende seiner Arbeit, ohne die vorherige 
 ### Letzter Abschluss
 - Datum: 11.12.2026
 - Erledigt: Masterplan für Design, Produkt und Monetarisierung erstellt und in MASTERPLAN_2035_MONETARISIERUNG.md abgelegt.
-- In diesem Projektstand noch offen: AGENTS.md, CPT.md/cpt.md und Copilot-/Claude-Verknüpfungen als obligatorische Startdokumente; anschließend Phase A.
-- Geänderte Produktdateien: keine Website-Codeänderung durch den Masterplan.
-- Tests: In diesem Dokumentationsschritt nicht erneut ausgeführt.
-- Nächster Schritt: Repository-Gedächtnis vollständig verankern und verifizieren.
+- Erledigt: AGENTS.md, cpt.md und .github/copilot-instructions.md angelegt; CLAUDE.md und README.md auf die verbindliche Lesereihenfolge umgestellt.
+- Der Gedächtnis-Einbau wurde im Commit 94acab7776b947b1df43edea794323fffebc8ede auf main gespeichert und anschließend im Branch-Baum verifiziert.
+- Geänderte Produktdateien: keine Website-Codeänderung; nur Agentenregeln, Projektgedächtnis und Einstiegshinweise.
+- Tests: In diesem Dokumentationsschritt nicht erneut ausgeführt, da keine Produktlogik geändert wurde.
+- Nächster Schritt: Phase A — technische Bestandsaufnahme und Sicherheits-/Vertrauens-Backlog konkretisieren.
 
 ### Vorlage für die nächste Übergabe
 - Datum:
