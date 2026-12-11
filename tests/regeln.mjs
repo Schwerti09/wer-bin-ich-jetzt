@@ -34,7 +34,7 @@ if (hosts.some((h) => h !== "api.anthropic.com")) bad("Function ruft anderen Pro
 if (/console\.(log|error)\([^)]*\b(t|quelle|user|b|raw)\b/.test(fn)) bad("Function loggt evtl. Nutzertext (R5)");
 
 console.log(fail ? `${fail} Fehler` : "✓ Alle Regel-Checks grün");
-process.exit(fail ? 1 : 0);
+
 
 
 // Regression: Zitat-Enden dürfen nicht erfunden werden, nur weil der Anfang passt.
@@ -71,3 +71,5 @@ try {
 if (!/rateLimit:\s*\{\s*windowLimit:\s*5/.test(fn)) bad("Netlify-Rate-Limit fehlt");
 if (!/MAX_BODY_BYTES\s*=\s*8192/.test(fn) || !/readLimitedBody/.test(fn)) bad("Serverseitige Request-Byte-Grenze fehlt");
 if (!/normalizeQuote/.test(fn) || /slice\(0,\s*25\)/.test(fn)) bad("Strikte vollständige Zitatprüfung fehlt");
+
+process.exit(fail ? 1 : 0);
