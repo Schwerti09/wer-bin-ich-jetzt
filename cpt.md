@@ -262,3 +262,12 @@ Jeder Agent ergänzt diesen Abschnitt am Ende seiner Arbeit, ohne die vorherige 
 - Netlify-Hinweis: Code-basierte Function-Rate-Limits werden laut offizieller Netlify-Dokumentation in der exportierten `config` der Function definiert und beim Deploy validiert. Die Aktivierung muss im späteren Deploy-Log geprüft werden. Fünf Requests je IP/Domain/Minute sind keine absolute globale Monatskostenobergrenze; Anbieterbudget und Warnlimits bleiben offen.
 - Offen: vollständiger Testlauf auf dem Branch; Netlify-Deploy-Log/Rate-Limit-Aktivierung; Anthropic-Budget- und Vertragsprüfung; rechtlich vollständige Datenschutzseite und echte Impressumsdaten; manuelle Browser-/Mobilprüfung.
 - **Nächster konkreter Schritt:** den vollständigen Branch mit Node.js 22 prüfen (`node tests/regeln.mjs`, beide `node --check`-Aufrufe und JSON-Parsing), Fehler korrigieren und erst danach das Paket zur gemeinsamen Übernahme nach `main` vorlegen.
+
+
+### Letzte Test- und Dokumentationskorrektur — 11.12.2026
+- Regressionstest-Anpassungen: Provider-Bezeichnungen und Datenschutztext-Prüfungen an den tatsächlichen Formulierungen in Startseite und Entwurf angepasst. Die Prüfung kontrolliert nun auch, dass die KI-Antwort strikt als JSON geparst wird.
+- Testausgabe wird erst nach sämtlichen Regressionprüfungen ausgegeben; der Prozess-Exit steht am Dateiende.
+- GitHub Actions Workflow `.github/workflows/quality.yml` ergänzt und in README dokumentiert. Er prüft Node-Syntax, beide JSON-Dateien und `node tests/regeln.mjs`.
+- Branch-HEAD vor dieser CPT-Aktualisierung: `bc0a61900cf11305dd1577f69cfb99090bb63e5a`. Die Abfrage der Workflow-Läufe lieferte für die neuen Branch-Commits noch keinen Lauf. Es wurde deshalb kein Test als bestanden gemeldet.
+- Kein lokaler vollständiger Testlauf: Die GitHub-Repository-Kopie ließ sich in der verfügbaren Shell wegen nicht auflösbarer GitHub-Netzwerkadresse nicht klonen. Der Branch wurde über GitHub-Dateizugriffe geprüft.
+- Nächster konkreter Schritt bleibt: vollständigen Node-22-Testlauf ausführen und erst bei erfolgreichem Ergebnis das gebündelte Paket zur Freigabe vorlegen.
