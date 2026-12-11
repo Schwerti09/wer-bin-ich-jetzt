@@ -6,7 +6,7 @@ const PROMPT_VERSION = "v2.2";
 const MODEL = process.env.ANTHROPIC_MODEL;
 const FACT_IDS = new Set(facts.facts.map((f) => f.id));
 const SKILL_TREND_FACTS = new Set(["wef-skills-gap-96", "wef-bridge-skills", "wef-ai-literacy"]);
-const FAKTEN = facts.facts.map((f) => \`\${f.id}: \${f.kurz}\`).join("\\n");
+const FAKTEN = facts.facts.map((f) => \`\${f.id}: \${f.kurz}\`).join("\n");
 const MAX_BODY_BYTES = 8192;
 const MAX_FIELD_CHARS = 600;
 
@@ -35,11 +35,11 @@ Verfügbare Fakten:
 
 const json = (status, obj) => new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 const str = (v, max) => typeof v === "string" ? v.slice(0, max) : "";
-const normalizeQuote = (value) => String(value).normalize("NFC").toLocaleLowerCase("de-DE").replace(/\\s+/g, " ").trim();
+const normalizeQuote = (value) => String(value).normalize("NFC").toLocaleLowerCase("de-DE").replace(/\s+/g, " ").trim();
 
 async function readLimitedBody(req) {
   const type = req.headers.get("content-type") || "";
-  if (!/^application\\/json(?:\\s*;|$)/i.test(type)) {
+  if (!/^application\/json(?:\s*;|$)/i.test(type)) {
     const error = new Error("content_type"); error.status = 415; throw error;
   }
   const declared = Number(req.headers.get("content-length"));
@@ -69,7 +69,7 @@ async function readLimitedBody(req) {
   catch { const error = new Error("invalid_json"); error.status = 400; throw error; }
 }
 
-const NUM = /\\d+([.,]\\d+)?\\s?(%|Prozent|Mio\\.?|Millionen)/gi;
+const NUM = /\d+([.,]\d+)?\s?(%|Prozent|Mio\.?|Millionen)/gi;
 const noNums = (s) => s.replace(NUM, "[Zahl entfernt]");
 const arr = (value, max, min = 0) => {
   if (!Array.isArray(value) || value.length > max || value.length < min) throw new Error("schema");
@@ -84,7 +84,7 @@ function clean(r, quelle) {
   const inText = (value) => {
     if (typeof value !== "string" || !value.trim() || value.length > 100) return null;
     const quote = value.trim();
-    if (quote.split(/\\s+/).length > 12) return null;
+    if (quote.split(/\s+/).length > 12) return null;
     return source.includes(normalizeQuote(quote)) ? quote : null;
   };
   const task = (value, category) => {
