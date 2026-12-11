@@ -210,3 +210,27 @@ Ausgeführt mit Node.js v22.16.0 auf einer lokalen Kopie, deren relevante Git-Bl
 **Ergebnis dieser Aufgabe:** Bestandsaufnahme und priorisierter Sicherheits-/Vertrauens-Backlog. Es wurden keine Produktdateien und keine Website-Funktionen geändert.
 
 **Ein nächster konkreter Schritt:** Das erste Phase-A-Härtungspaket umsetzen: Datenschutzaussagen korrigieren, Zitatprüfung samt Regressionstest reparieren und den öffentlichen KI-Endpunkt mit Request-Größe, Rate-Limit und Kosten-/Laufzeitgrenzen absichern. Das Impressum kann erst vollständig werden, wenn der Betreiber die korrekten Anbieter- und Kontaktdaten liefert.
+
+
+## 7. Umsetzungsstand des ersten Härtungspakets
+
+**Arbeits-Branch:** `hardening/phase-a-bundle`  
+**Status:** in Arbeit; nicht in `main` übernommen und nicht deployed.
+
+Bereits vorbereitet:
+- Pauschale Aussagen wie „Wir speichern sie nicht“ aus Startseite und Datenschutz-Kurztext entfernt. Der Datenfluss zu Netlify und Anthropic sowie die noch nicht verifizierten Anbieter-Aufbewahrungsbedingungen werden ausdrücklich benannt.
+- Einleitung präzisiert: direkte Nutzerzitate, Einschätzungen und externe Fakten werden nicht mehr pauschal als direkte Zitate dargestellt.
+- Vollständige Zitatprüfung im Server-Validator vorgesehen: normalisierte vollständige Zeichenfolge statt Prüfung nur der ersten 25 Zeichen; maximal 12 Wörter.
+- Berufsprognosen werden nicht mehr als Beleg für die technische Automatisierbarkeit einer einzelnen Aufgabe akzeptiert. Für „Wird wichtiger“ ist die Fakten-ID auf passende Kompetenztrend-Fakten eingeschränkt.
+- Serverseitige JSON-Content-Type-Prüfung, 8-KB-Rohkörpergrenze, 600-Zeichen-Grenze je Feld und Gesamtlängenprüfung ergänzt.
+- Netlify-Function-Rate-Limit vorgesehen: fünf Anfragen pro IP und Domain je 60 Sekunden. Das ist eine erste Schutzschwelle, keine vollständige Monatsbudget- oder Kostenobergrenze.
+- Einen möglichen zweiten KI-Korrekturaufruf entfernt; damit löst eine einzelne Anfrage höchstens einen Anthropic-Aufruf aus. Ausgabetoken und Timeout wurden reduziert.
+- Regressionstest für erfundene Zitat-Enden und falsche Aufgaben-Evidenz ergänzt.
+- Die gebündelte Deployment-Regel in AGENTS.md und README.md festgehalten.
+
+Noch offen:
+- Das Impressum bleibt unvollständig, bis die echten Betreiberangaben vorliegen.
+- Netlify-Kontoeinstellungen, Tarif, Funktion-Rate-Limit-Unterstützung im konkreten Site-Kontext, Logs und Provider-Verträge sind nicht zugänglich/verifiziert.
+- Es gibt noch keine harte monatliche Anthropic-Ausgabensperre. Diese muss im Anthropic-/Netlify-Konto oder über ein geeignetes Budget-/Monitoring-Verfahren eingerichtet werden.
+- Vollständige Browser-/Mobiltests und tatsächliche Testausführung stehen aus.
+- Vor Merge muss der komplette Branch mit Node.js geprüft werden; bei Fehlern wird nicht deployed.
