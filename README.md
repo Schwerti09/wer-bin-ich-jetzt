@@ -1,6 +1,6 @@
 # Wer bin ich jetzt?
 
-**Mit Beleg. Ohne Schönreden.** Übersetzt Berufserfahrung in die Sprache des Arbeitsmarkts. Jede Aussage zeigt, aus welchem Satz der Person sie stammt, und trägt eine Evidenzstufe (● Beleg · ◆ Einschätzung · ○ Offen).
+**Mit Beleg. Ohne Schönreden.** Übersetzt Berufserfahrung in die Sprache des Arbeitsmarkts. Direkte Nutzerzitate, fachliche Einschätzungen und externe Fakten werden getrennt dargestellt (● Beleg · ◆ Einschätzung · ○ Offen).
 
 ## Agenten-Start — vor jeder Aufgabe verpflichtend
 
@@ -47,7 +47,8 @@ Lokal: npx netlify dev (Node 20 oder neuer).
 
 - impressum.html vollständig ausfüllen (aktuell Platzhalter).
 - Datenfluss, Auftragsverarbeitung und Aufbewahrung bei Anthropic prüfen und korrekt beschreiben.
-- Rate-Limit und Kostenkontrolle ergänzen.
+- Code-basiertes Netlify-Rate-Limit ist in der Function konfiguriert (5 Anfragen je IP/Domain und 60 Sekunden); nach dem Deploy muss die Aktivierung im Deploy-Log geprüft werden.
+- Das IP-Rate-Limit ist keine absolute projektweite Monats-/Kostenobergrenze. Anthropic-Budget-/Warnlimits und tatsächliche Anbieterbedingungen separat im Konto prüfen.
 - Jobsuche-Link-Format arbeitsagentur.de/jobsuche/suche?was= einmal manuell testen.
 
 Regeln für alle Änderungen: siehe AGENTS.md und CLAUDE.md.
