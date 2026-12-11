@@ -110,6 +110,8 @@ Keine Framework-Migration, kein Build-System und keine Datenbank nur aus Gewohnh
 
 ## 6. Tests, lokale Entwicklung und Deployment
 
+**Deployment-Regel des Projektinhabers:** Änderungen werden ab sofort gesammelt und gebündelt. Keine Zwischen-Deployments, keine unnötigen Netlify-Deploy-Previews und kein Push auf `main` für Einzelkorrekturen. Zusammengehörige Arbeiten auf einem Arbeits-Branch vorbereiten, vollständig testen und dokumentieren. Erst nach Freigabe des vollständigen Pakets gemeinsam nach `main` übernehmen und einen Produktions-Deploy auslösen. GitHub-Commits auf dem Arbeits-Branch sind kein Auftrag, Netlify-Deployments auszulösen.
+
 Bekannte Prüf- und Startbefehle:
 
 - Regeltests: `node tests/regeln.mjs`

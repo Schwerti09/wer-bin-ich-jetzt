@@ -210,3 +210,64 @@ Ausgeführt mit Node.js v22.16.0 auf einer lokalen Kopie, deren relevante Git-Bl
 **Ergebnis dieser Aufgabe:** Bestandsaufnahme und priorisierter Sicherheits-/Vertrauens-Backlog. Es wurden keine Produktdateien und keine Website-Funktionen geändert.
 
 **Ein nächster konkreter Schritt:** Das erste Phase-A-Härtungspaket umsetzen: Datenschutzaussagen korrigieren, Zitatprüfung samt Regressionstest reparieren und den öffentlichen KI-Endpunkt mit Request-Größe, Rate-Limit und Kosten-/Laufzeitgrenzen absichern. Das Impressum kann erst vollständig werden, wenn der Betreiber die korrekten Anbieter- und Kontaktdaten liefert.
+
+
+## 7. Umsetzungsstand des ersten Härtungspakets
+
+**Arbeits-Branch:** `hardening/phase-a-bundle`  
+**Status:** Implementierung auf dem Arbeits-Branch vorbereitet; nicht in `main` übernommen und nicht deployed.
+
+Bereits vorbereitet:
+- Pauschale Aussagen wie „Wir speichern sie nicht“ aus Startseite und Datenschutz-Kurztext entfernt. Der Datenfluss zu Netlify und Anthropic sowie die noch nicht verifizierten Anbieter-Aufbewahrungsbedingungen werden ausdrücklich benannt.
+- Einleitung präzisiert: direkte Nutzerzitate, Einschätzungen und externe Fakten werden nicht mehr pauschal als direkte Zitate dargestellt.
+- Vollständige Zitatprüfung im Server-Validator vorgesehen: normalisierte vollständige Zeichenfolge statt Prüfung nur der ersten 25 Zeichen; maximal 12 Wörter.
+- Berufsprognosen werden nicht mehr als Beleg für die technische Automatisierbarkeit einer einzelnen Aufgabe akzeptiert. Für „Wird wichtiger“ ist die Fakten-ID auf passende Kompetenztrend-Fakten eingeschränkt.
+- Serverseitige JSON-Content-Type-Prüfung, 8-KB-Rohkörpergrenze, 600-Zeichen-Grenze je Feld und Gesamtlängenprüfung ergänzt.
+- Netlify-Function-Rate-Limit vorgesehen: fünf Anfragen pro IP und Domain je 60 Sekunden. Das ist eine erste Schutzschwelle, keine vollständige Monatsbudget- oder Kostenobergrenze.
+- Einen möglichen zweiten KI-Korrekturaufruf entfernt; damit löst eine einzelne Anfrage höchstens einen Anthropic-Aufruf aus. Ausgabetoken und Timeout wurden reduziert.
+- Regressionstest für erfundene Zitat-Enden und falsche Aufgaben-Evidenz ergänzt.
+- Die gebündelte Deployment-Regel in AGENTS.md und README.md festgehalten.
+
+Noch offen:
+- Das Impressum bleibt unvollständig, bis die echten Betreiberangaben vorliegen.
+- Netlify-Kontoeinstellungen, Tarif, Funktion-Rate-Limit-Unterstützung im konkreten Site-Kontext, Logs und Provider-Verträge sind nicht zugänglich/verifiziert.
+- Es gibt noch keine harte monatliche Anthropic-Ausgabensperre. Diese muss im Anthropic-/Netlify-Konto oder über ein geeignetes Budget-/Monitoring-Verfahren eingerichtet werden.
+- Die Regeltest-Datei wurde im V8-Prüfumfeld mit den aus GitHub gelesenen Dateien ausgeführt; Ergebnis: alle Regel-Checks grün. Zusätzlich wurden Frontend-/Function-Syntax und beide JSON-Dateien geprüft. Der exakte lokale Befehl `node tests/regeln.mjs` sowie Browser-/Mobiltests stehen noch aus.
+- Vor Merge muss der komplette Branch lokal mit Node.js geprüft werden; bei Fehlern wird nicht deployed. Rate-Limit und Request-Streaming müssen anschließend in der Netlify-Runtime verifiziert werden.
+
+
+---
+
+## 7. Umsetzungsstand Härtungspaket — 11.12.2026
+
+Die folgenden Änderungen wurden auf dem Arbeits-Branch `hardening/phase-a-bundle` vorbereitet. Sie sind **nicht** auf `main` übernommen und nicht produktiv deployed.
+
+- Zitatprüfung: vollständiges Zitat statt nur der ersten 25 Zeichen; Zitate mit mehr als 12 Wörtern werden verworfen.
+- KI-Ausgabe: strengere Pflichtfeld-, Mengen- und Längenprüfungen; Korrektur-Retry entfernt, damit eine Analyse höchstens einen Anthropic-Aufruf auslöst.
+- Eingaben: JSON-Content-Type, rohe Request-Byte-Grenze von 8 KiB, maximal 600 Zeichen pro Feld und Gesamtlänge begrenzt.
+- Rate-Limit: Netlify Function Config mit 5 Anfragen je IP/Domain innerhalb von 60 Sekunden. Laut Netlify-Dokumentation wird die Regel beim Deploy validiert; Aktivierung muss im Deploy-Log geprüft werden. Die Regel begrenzt einzelne IPs, ist aber keine absolute globale Monatskostenobergrenze.
+- Evidenz: Fakten zur Berufsprognose werden nicht als Beleg für die technische Automatisierbarkeit einer einzelnen Aufgabe verwendet. Demo-Beispiele entsprechend angepasst.
+- Datenschutz: Startseite benennt die Übermittlung an Netlify und Anthropic und behauptet keine anbieterübergreifende Nicht-Speicherung. Das Impressum/Datenschutz-Dokument bleibt bis zur Ergänzung echter Betreiber- und Vertragsangaben ein unvollständiger Entwurf.
+- Tests: Ein Regressionstest für erfundene Zitat-Enden wurde ergänzt. Die Ergebniszeile wurde ans Ende des Testskripts verschoben, damit der Status erst nach allen Regressionprüfungen ausgegeben wird. Der Exit-Code bleibt ebenfalls am Ende.
+
+**Noch nicht nachgewiesen:** Node-Testlauf auf dem vollständigen Branch, Live-Deploy, Netlify-Deploy-Log, Anthropic-Budget-/Warnlimits, Vertrags-/Aufbewahrungseinstellungen und rechtliche Freigabe. Bis diese Punkte geprüft sind, ist das Paket keine Live-Freigabe.
+
+---
+
+## 7. Nachprüfung des bereitgestellten ZIP-Arbeitsstands — 11.12.2026
+
+Der Projektinhaber hat den Arbeitsstand als ZIP bereitgestellt. Der entpackte Projektstand wurde lokal mit Node.js v22.16.0 geprüft.
+
+| Prüfung | Ergebnis |
+|---|---|
+| `node tests/regeln.mjs` | ✓ Exit-Code 0 — alle Regel-Checks grün |
+| `node --check assets/app.js` | ✓ |
+| `node --check netlify/functions/auswerten.mjs` | ✓ |
+| `node --check tests/regeln.mjs` | ✓ |
+| JSON-Parsing von `data/facts.json` und `data/demo.json` | ✓ |
+
+Damit ist der lokale Node-Testlauf für den bereitgestellten ZIP-Stand erfolgreich abgeschlossen. Diese Prüfung ersetzt keine Live- oder Rechtsfreigabe.
+
+**Weiterhin offen:** Live-KI-Anfrage; Netlify-Deploy und Bestätigung des Rate-Limits im Deploy-Log; Prüfung der tatsächlichen Netlify-/Anthropic-Kontoeinstellungen, Verträge und Budgets; Browser-/Mobil- und Accessibility-Tests; Penetrationstest; vollständige Betreiberangaben und rechtliche Prüfung von Impressum/Datenschutz.
+
+Der GitHub-Actions-Workflow ist auf dem Arbeits-Branch nur manuell über `workflow_dispatch` startbar. Es wurde kein Merge nach `main` und kein Netlify-Deploy ausgelöst.

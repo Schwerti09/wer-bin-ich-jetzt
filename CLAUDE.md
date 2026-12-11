@@ -9,6 +9,7 @@ R6  Stand-Datum kommt aus facts.meta.stand, nie hartcodiert.
 R7  Aufgaben-Spalte heißt „Kann KI heute schon übernehmen“, nie „fällt weg“.
 R9  Können-Karte trägt immer die Kennzeichnung „Selbst erklärt … Nicht von einer Prüfstelle bestätigt.“
 R12 Farbe trägt nie allein Bedeutung (Evidenz = Farbe + Form + Wort).
+R13 Berufsprognosen und Aufgaben-Automatisierung strikt trennen: Fakten über erwartete Beschäftigungsentwicklung eines Berufs belegen nicht, dass eine konkrete Einzelaufgabe heute technisch automatisierbar ist. Nur Fakten verwenden, deren Aussageart und Geltungsbereich die konkrete Aussage tatsächlich stützen.
 
 Jede Änderung: node tests/regeln.mjs muss grün sein.
 Neue Fakten nur mit Primärquelle, url und abgerufen-Datum.
