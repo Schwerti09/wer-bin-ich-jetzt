@@ -271,3 +271,12 @@ Jeder Agent ergänzt diesen Abschnitt am Ende seiner Arbeit, ohne die vorherige 
 - Branch-HEAD vor dieser CPT-Aktualisierung: `bc0a61900cf11305dd1577f69cfb99090bb63e5a`. Die Abfrage der Workflow-Läufe lieferte für die neuen Branch-Commits noch keinen Lauf. Es wurde deshalb kein Test als bestanden gemeldet.
 - Kein lokaler vollständiger Testlauf: Die GitHub-Repository-Kopie ließ sich in der verfügbaren Shell wegen nicht auflösbarer GitHub-Netzwerkadresse nicht klonen. Der Branch wurde über GitHub-Dateizugriffe geprüft.
 - Nächster konkreter Schritt bleibt: vollständigen Node-22-Testlauf ausführen und erst bei erfolgreichem Ergebnis das gebündelte Paket zur Freigabe vorlegen.
+
+
+### Validierung im isolierten JavaScript-Lauf — 11.12.2026
+- Die aktuellen Branch-Dateien wurden erneut direkt von GitHub gelesen. JavaScript-Syntax von `assets/app.js`, `netlify/functions/auswerten.mjs` und `tests/regeln.mjs` wurde in einer isolierten V8-Ausführungsumgebung geprüft: alle drei erfolgreich geparst.
+- `data/facts.json` und `data/demo.json` wurden erfolgreich geparst; alle sechs Personas und alle vorhandenen Demo-Zitate wurden geprüft, keine Zitatabweichung gefunden.
+- Die vollständige Logik aus `tests/regeln.mjs` wurde mit den exakt abgerufenen Branch-Dateien, der echten `clean()`-Funktion und einem kontrollierten Dateizugriff ausgeführt: **0 Fehler, Exit-Code 0, „Alle Regel-Checks grün“.**
+- Einschränkung: Das ist ein isolierter V8-Lauf mit simuliertem Dateizugriff, kein vollständiger Aufruf von `node tests/regeln.mjs` in einer lokalen Node-/Netlify-CLI-Umgebung. Der GitHub-Actions-Workflow hat für den Branch weiterhin keinen Lauf zurückgegeben. Netlify-Liveverhalten bleibt ungeprüft.
+- Branch-HEAD vor dieser Aktualisierung: `47a49be567981a4db201432c71f23ab225b77ad1`. `main` bleibt auf `ce3baaeb2d557f09b0b5a2464ff587731bec5137`; kein Produktions-Deploy ausgelöst.
+- Nächster konkreter Schritt: Node-22-Testlauf im tatsächlichen Repository-Arbeitsverzeichnis verifizieren; danach Paket zur Freigabe und einmaligen Übernahme nach `main` vorlegen.
