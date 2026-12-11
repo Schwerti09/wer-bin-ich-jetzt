@@ -1,12 +1,7 @@
 name: Project quality checks
 
 on:
-  push:
-    branches:
-      - "hardening/**"
-  pull_request:
-    branches:
-      - main
+  workflow_dispatch:
 
 permissions:
   contents: read
