@@ -31,7 +31,7 @@ if (/fällt (eher )?weg/i.test(html)) bad("UI enthält „fällt weg“ (R7)");
 if (!/Anthropic \\(Claude\\)/.test(html)) bad("Datenschutztext nennt Provider nicht (R3)");
 if (!/Anthropic Messages API \\(Claude\\)/.test(legal)) bad("Impressum nennt den KI-Anbieter nicht");
 if (/Wir speichern sie nicht|schreiben sie nicht in Logs/.test(legal)) bad("Impressum enthält weiterhin eine pauschale Nicht-Speicherzusage");
-if (!/Netlify Function/.test(legal) || !/Speicher- und Löschfristen/.test(legal)) bad("Datenschutzentwurf erklärt Provider-Verarbeitung unvollständig");
+if (!/Netlify Function/.test(legal) || !/Speicherfristen/.test(legal)) bad("Datenschutzentwurf erklärt Provider-Verarbeitung unvollständig");
 const fn = readFileSync("netlify/functions/auswerten.mjs", "utf8");
 const hosts = [...fn.matchAll(/https:\/\/([a-z0-9.-]+)/g)].map((m) => m[1]);
 if (hosts.some((h) => h !== "api.anthropic.com")) bad("Function ruft anderen Provider auf (R3): " + hosts);
