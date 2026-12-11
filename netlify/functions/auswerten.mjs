@@ -160,11 +160,7 @@ async function callClaude(messages) {
   const data = await response.json();
   return (data.content || []).map((part) => part.text || "").join("");
 }
-const parse = (value) => {
-  const start = value.indexOf("{"), end = value.lastIndexOf("}");
-  if (start < 0 || end < start) throw new Error("json");
-  return JSON.parse(value.slice(start, end + 1));
-};
+const parse = (value) => JSON.parse(value.trim());
 
 export default async (req) => {
   if (req.method !== "POST") return json(405, { fehler: "Nur POST." });
