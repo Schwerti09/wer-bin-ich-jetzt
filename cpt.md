@@ -237,3 +237,15 @@ Jeder Agent ergänzt diesen Abschnitt am Ende seiner Arbeit, ohne die vorherige 
 - MASTERPLAN_2035_MONETARISIERUNG.md — vollständiges Zielbild und Geschäftsmodell.
 - PHASE_A_AUDIT.md — technische Bestandsaufnahme, verifizierte Prüfergebnisse und priorisierter Sicherheits-/Vertrauens-Backlog.
 - README.md — Setup, Tests und Deployment.
+
+
+### Härtungspaket Phase A — Arbeitsstand 11.12.2026
+- Auftrag: Erstes Sicherheits- und Vertrauenspaket vorbereiten. Aktuelle Deployment-Vorgabe des Projektinhabers: Änderungen nur gebündelt ausliefern, keine Zwischen-Deployments und keine unnötigen Netlify-Previews.
+- Arbeits-Branch: `hardening/phase-a-bundle`, von `main` abgeleitet. Ausgangsstand: `ce3baaeb2d557f09b0b5a2464ff587731bec5137`.
+- Vorbereitet/angepasst: `netlify/functions/auswerten.mjs` (strikte Zitatprüfung, Aufgaben-/Fakten-Klassifikation, Request-Byte- und Feldgrenzen, Content-Type-Prüfung, Netlify-Rate-Limit, ein KI-Aufruf statt möglichem Retry, niedrigere Token-/Zeitgrenzen, striktere Schema-Prüfung); `index.html` und `impressum.html` (Datenschutzaussagen und Evidenzversprechen präzisiert); `data/demo.json` (Berufsprognose nicht mehr als Beleg für Aufgabenautomatisierung); `tests/regeln.mjs` (Regressionstest); `AGENTS.md` und `README.md` (gebündelte Deployment-Regel); `PHASE_A_AUDIT.md` (Umsetzungsstatus).
+- Tests: Noch nicht lokal ausgeführt. Die GitHub-Dateien wurden geschrieben und stichprobenartig zurückgelesen; das ist kein Ersatz für `node tests/regeln.mjs`, `node --check` und JSON-Parsing. Vor Merge/Deployment zwingend ausführen.
+- Wichtige Einschränkung: Netlify-Code-Rate-Limit ist als fünf Requests pro IP/Domain und 60 Sekunden konfiguriert; konkrete Aktivierung und Verhalten müssen nach Deploy im Netlify-Konto geprüft werden. Keine harte monatliche Ausgabensperre implementiert.
+- Datenschutz: Der Text beschreibt jetzt die Übermittlung an Netlify und Anthropic sowie die ungeprüften Anbieterfristen. Vollständige Datenschutzerklärung und Impressum bleiben offen, weil Betreiber-/Vertragsangaben fehlen.
+- Noch nicht erledigt: Vollständige Prüfung aller KI-Ausgabefelder, Laufzeit- und Browser-/Mobiltests, Netlify-Liveprüfung, finale Datenschutzprüfung.
+- Deployment: Nichts auf `main` übernommen. Kein Produktions-Deploy ausgelöst.
+- Nächster konkreter Schritt: Den gesamten Branch mit Node.js lokal prüfen und die gefundenen Fehler korrigieren; erst nach grünen Tests das Paket zur gemeinsamen Übernahme vorbereiten.
