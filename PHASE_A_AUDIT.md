@@ -251,3 +251,23 @@ Die folgenden Änderungen wurden auf dem Arbeits-Branch `hardening/phase-a-bundl
 - Tests: Ein Regressionstest für erfundene Zitat-Enden wurde ergänzt. Die Ergebniszeile wurde ans Ende des Testskripts verschoben, damit der Status erst nach allen Regressionprüfungen ausgegeben wird. Der Exit-Code bleibt ebenfalls am Ende.
 
 **Noch nicht nachgewiesen:** Node-Testlauf auf dem vollständigen Branch, Live-Deploy, Netlify-Deploy-Log, Anthropic-Budget-/Warnlimits, Vertrags-/Aufbewahrungseinstellungen und rechtliche Freigabe. Bis diese Punkte geprüft sind, ist das Paket keine Live-Freigabe.
+
+---
+
+## 7. Nachprüfung des bereitgestellten ZIP-Arbeitsstands — 11.12.2026
+
+Der Projektinhaber hat den Arbeitsstand als ZIP bereitgestellt. Der entpackte Projektstand wurde lokal mit Node.js v22.16.0 geprüft.
+
+| Prüfung | Ergebnis |
+|---|---|
+| `node tests/regeln.mjs` | ✓ Exit-Code 0 — alle Regel-Checks grün |
+| `node --check assets/app.js` | ✓ |
+| `node --check netlify/functions/auswerten.mjs` | ✓ |
+| `node --check tests/regeln.mjs` | ✓ |
+| JSON-Parsing von `data/facts.json` und `data/demo.json` | ✓ |
+
+Damit ist der lokale Node-Testlauf für den bereitgestellten ZIP-Stand erfolgreich abgeschlossen. Diese Prüfung ersetzt keine Live- oder Rechtsfreigabe.
+
+**Weiterhin offen:** Live-KI-Anfrage; Netlify-Deploy und Bestätigung des Rate-Limits im Deploy-Log; Prüfung der tatsächlichen Netlify-/Anthropic-Kontoeinstellungen, Verträge und Budgets; Browser-/Mobil- und Accessibility-Tests; Penetrationstest; vollständige Betreiberangaben und rechtliche Prüfung von Impressum/Datenschutz.
+
+Der GitHub-Actions-Workflow ist auf dem Arbeits-Branch nur manuell über `workflow_dispatch` startbar. Es wurde kein Merge nach `main` und kein Netlify-Deploy ausgelöst.
