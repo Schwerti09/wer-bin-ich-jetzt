@@ -71,7 +71,7 @@
         ],
         "aufgaben": {
           "kann_ki_heute_uebernehmen": [
-            { "text": "Kassieren und Bezahlvorgang", "zitat": "Kassieren", "evidenz": "beleg", "begruendung": "Kassierer zählen absolut zu den größten erwarteten Rückgängen.", "fakt_id": "wef-decline-abs" },
+            { "text": "Kassieren und Bezahlvorgang", "zitat": "Kassieren", "evidenz": "einschaetzung", "begruendung": "Die Beschäftigungsprognose für Kassierer belegt nicht, dass diese konkrete Aufgabe heute vollständig automatisierbar ist." },
             { "text": "Kasse abrechnen", "zitat": "Kasse abrechnen", "evidenz": "einschaetzung", "begruendung": "Abrechnung läuft zunehmend automatisch im Kassensystem." }
           ],
           "veraendert_sich": [
@@ -127,7 +127,7 @@
             { "text": "Übergaben mit digitaler Zusammenfassung", "zitat": "Übergaben", "evidenz": "einschaetzung", "begruendung": "KI kann Übergaben vorstrukturieren, die Einordnung bleibt bei dir." }
           ],
           "wird_wichtiger": [
-            { "text": "Pflege als wachsendes Feld", "zitat": null, "evidenz": "beleg", "begruendung": "Pflege gehört absolut zu den am stärksten wachsenden Bereichen.", "fakt_id": "wef-growth-abs" },
+            { "text": "Pflege als Berufsfeld verändert sich", "zitat": null, "evidenz": "einschaetzung", "begruendung": "Die globale Prognose für einzelne Pflegeberufe ist keine pauschale Aussage über jede Pflegetätigkeit." },
             { "text": "Azubis anleiten, auch bei digitalen Werkzeugen", "zitat": "Azubis gern zu mir kommen", "evidenz": "einschaetzung", "begruendung": "Neue Werkzeuge brauchen Menschen, die sie im Alltag erklären." }
           ],
           "bleibt_bei_dir": [
