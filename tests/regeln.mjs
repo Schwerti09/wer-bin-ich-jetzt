@@ -33,10 +33,6 @@ const hosts = [...fn.matchAll(/https:\/\/([a-z0-9.-]+)/g)].map((m) => m[1]);
 if (hosts.some((h) => h !== "api.anthropic.com")) bad("Function ruft anderen Provider auf (R3): " + hosts);
 if (/console\.(log|error)\([^)]*\b(t|quelle|user|b|raw)\b/.test(fn)) bad("Function loggt evtl. Nutzertext (R5)");
 
-console.log(fail ? `${fail} Fehler` : "✓ Alle Regel-Checks grün");
-
-
-
 // Regression: Zitat-Enden dürfen nicht erfunden werden, nur weil der Anfang passt.
 const quelleTest = "Ich habe Kunden beraten und Angebote erstellt.";
 const basis = {
@@ -72,4 +68,5 @@ if (!/rateLimit:\s*\{\s*windowLimit:\s*5/.test(fn)) bad("Netlify-Rate-Limit fehl
 if (!/MAX_BODY_BYTES\s*=\s*8192/.test(fn) || !/readLimitedBody/.test(fn)) bad("Serverseitige Request-Byte-Grenze fehlt");
 if (!/normalizeQuote/.test(fn) || /slice\(0,\s*25\)/.test(fn)) bad("Strikte vollständige Zitatprüfung fehlt");
 
+console.log(fail ? `${fail} Fehler` : "✓ Alle Regel-Checks grün");
 process.exit(fail ? 1 : 0);
