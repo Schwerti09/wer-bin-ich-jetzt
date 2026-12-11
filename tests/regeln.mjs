@@ -1,5 +1,6 @@
 // Regel-Checks ohne Abhängigkeiten: node tests/regeln.mjs
 import { readFileSync } from "node:fs";
+import { clean } from "../netlify/functions/auswerten.mjs";
 const facts = JSON.parse(readFileSync("data/facts.json", "utf8"));
 const demo = JSON.parse(readFileSync("data/demo.json", "utf8"));
 const ids = new Set(facts.facts.map((f) => f.id));
@@ -34,3 +35,39 @@ if (/console\.(log|error)\([^)]*\b(t|quelle|user|b|raw)\b/.test(fn)) bad("Functi
 
 console.log(fail ? `${fail} Fehler` : "✓ Alle Regel-Checks grün");
 process.exit(fail ? 1 : 0);
+
+
+// Regression: Zitat-Enden dürfen nicht erfunden werden, nur weil der Anfang passt.
+const quelleTest = "Ich habe Kunden beraten und Angebote erstellt.";
+const basis = {
+  status: "ok",
+  koennen: [
+    { label: "Beratung", zitat: "Ich habe Kunden beraten", marktsprache: "Kundenberatung" },
+    { label: "Angebote", zitat: "Angebote erstellt", marktsprache: "Angebotserstellung" },
+    { label: "Kommunikation", zitat: "Ich habe Kunden beraten", marktsprache: "Kommunikation" }
+  ],
+  aufgaben: {
+    kann_ki_heute_uebernehmen: [{ text: "Standardtexte vorbereiten", zitat: "Ich habe Kunden beraten und die Abteilung geleitet", evidenz: "beleg", begruendung: "Automatisierungshypothese.", fakt_id: "wef-decline-abs" }],
+    veraendert_sich: [],
+    wird_wichtiger: [],
+    bleibt_bei_dir: []
+  },
+  wege: [
+    { titel: "Weg nah", warum_passt: "Beratungserfahrung.", naehe: "nah", suchbegriffe: ["Kundenberatung"], arbeitgeber_pruefen: ["Erfahrung", "Kommunikation"] },
+    { titel: "Weg mittel", warum_passt: "Angebotserfahrung.", naehe: "mittel", suchbegriffe: ["Vertrieb"], arbeitgeber_pruefen: ["Angebote", "Kundenkontakt"] },
+    { titel: "Weg sprung", warum_passt: "Neues Feld.", naehe: "sprung", suchbegriffe: ["Service"], arbeitgeber_pruefen: ["Lernen", "Praxis"] }
+  ],
+  luecken: [{ thema: "CRM", warum_wichtig: "Wird oft verlangt.", beweisstueck: "Eine Test-Pipeline erstellen.", kurssuche: "CRM Grundlagen" }],
+  diese_woche: { min30: "Anzeigen lesen.", h2: "Anforderungen notieren.", wochenende: "Beispiel erstellen." },
+  unsicherheit: "Offen."
+};
+try {
+  const result = clean(basis, quelleTest);
+  if (result.koennen[0].zitat !== "Ich habe Kunden beraten") bad("Zitatprüfung: gültiges Originalzitat wurde verworfen");
+  if (result.aufgaben.kann_ki_heute_uebernehmen[0].zitat !== null) bad("Zitatprüfung: erfundenes Zitat-Ende wurde akzeptiert");
+  if (result.aufgaben.kann_ki_heute_uebernehmen[0].evidenz !== "einschaetzung") bad("Berufsprognose wurde als Aufgaben-Automatisierungsbeleg akzeptiert");
+} catch (e) { bad("Server-Validator-Regressionstest fehlgeschlagen: " + e.message); }
+
+if (!/rateLimit:\\s*\\{\\s*windowLimit:\\s*5/.test(fn)) bad("Netlify-Rate-Limit fehlt");
+if (!/MAX_BODY_BYTES\\s*=\\s*8192/.test(fn) || !/readLimitedBody/.test(fn)) bad("Serverseitige Request-Byte-Grenze fehlt");
+if (!/normalizeQuote/.test(fn) || /slice\\(0,\\s*25\\)/.test(fn)) bad("Strikte vollständige Zitatprüfung fehlt");
