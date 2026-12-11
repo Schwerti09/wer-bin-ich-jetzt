@@ -29,7 +29,7 @@ const html = readFileSync("index.html", "utf8") + readFileSync("assets/app.js", 
 const legal = readFileSync("impressum.html", "utf8");
 if (/fällt (eher )?weg/i.test(html)) bad("UI enthält „fällt weg“ (R7)");
 if (!/Anthropic \(Claude\)/.test(html)) bad("Datenschutztext nennt Provider nicht (R3)");
-if (!/Anthropic Messages API \\(Claude\\)/.test(legal)) bad("Impressum nennt den KI-Anbieter nicht");
+if (!/Anthropic Messages API \(Claude\)/.test(legal)) bad("Impressum nennt den KI-Anbieter nicht");
 if (/Wir speichern sie nicht|schreiben sie nicht in Logs/.test(legal)) bad("Impressum enthält weiterhin eine pauschale Nicht-Speicherzusage");
 if (!/Netlify Function/.test(legal) || !/Speicherfristen/.test(legal)) bad("Datenschutzentwurf erklärt Provider-Verarbeitung unvollständig");
 const fn = readFileSync("netlify/functions/auswerten.mjs", "utf8");
