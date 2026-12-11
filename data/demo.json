@@ -1,0 +1,158 @@
+{
+  "hinweis": "Vorab erstellte Beispielauswertungen für Kurs und Demo. Keine echte Person.",
+  "personas": [
+    {
+      "id": "vertrieb",
+      "label": "Direktvertrieb, 25 Jahre",
+      "eingabe": {
+        "gemacht": "25 Jahre im Direktvertrieb und Außendienst. Ich habe Kunden zu Hause beraten, Termine selbst geplant und meine Touren organisiert. Später habe ich neue Kollegen eingearbeitet.",
+        "stolz": "Dass viele Kunden über Jahre bei mir geblieben sind und mich weiterempfohlen haben. Und dass ich ein kleines Team aufgebaut habe.",
+        "gern": "Mit Menschen reden, Probleme verstehen und eine Lösung finden, die wirklich passt. Neue Leute anlernen."
+      },
+      "ergebnis": {
+        "status": "ok",
+        "koennen": [
+          { "label": "Beraten und überzeugen", "zitat": "Kunden zu Hause beraten", "marktsprache": "Bedarfsanalyse und lösungsorientierte Beratung im direkten Kundenkontakt" },
+          { "label": "Vertrauen aufbauen", "zitat": "Kunden über Jahre bei mir geblieben", "marktsprache": "Langfristige Kundenbindung und Empfehlungsmanagement" },
+          { "label": "Selbstorganisation", "zitat": "Termine selbst geplant und meine Touren organisiert", "marktsprache": "Eigenverantwortliche Termin- und Gebietsplanung" },
+          { "label": "Einarbeiten und anleiten", "zitat": "neue Kollegen eingearbeitet", "marktsprache": "Onboarding und Training neuer Mitarbeitender" },
+          { "label": "Team aufbauen", "zitat": "ein kleines Team aufgebaut", "marktsprache": "Aufbau und Führung eines Vertriebsteams" }
+        ],
+        "aufgaben": {
+          "kann_ki_heute_uebernehmen": [
+            { "text": "Touren und Termine optimieren", "zitat": "Termine selbst geplant", "evidenz": "einschaetzung", "begruendung": "Routen- und Kalenderplanung erledigen Software und KI heute schon gut." },
+            { "text": "Standard-Angebote und Nachfass-Mails schreiben", "zitat": null, "evidenz": "einschaetzung", "begruendung": "Textentwürfe nach Vorlage sind eine Stärke heutiger KI." }
+          ],
+          "veraendert_sich": [
+            { "text": "Kundenvorbereitung mit KI-Recherche", "zitat": "Probleme verstehen", "evidenz": "einschaetzung", "begruendung": "Recherche läuft schneller, das Verstehen im Gespräch bleibt Menschensache." },
+            { "text": "Kundendaten im CRM pflegen und auswerten", "zitat": null, "evidenz": "offen", "begruendung": "Ob du mit CRM gearbeitet hast, steht nicht in deinem Text." }
+          ],
+          "wird_wichtiger": [
+            { "text": "Andere anlernen, auch im Umgang mit KI", "zitat": "Neue Leute anlernen", "evidenz": "beleg", "begruendung": "Mentoring und Lehren gehört zu den am häufigsten fehlenden Fähigkeiten beim Wechsel.", "fakt_id": "wef-skills-gap-96" },
+            { "text": "Lösungen passend machen statt Produkte verkaufen", "zitat": "eine Lösung finden, die wirklich passt", "evidenz": "einschaetzung", "begruendung": "Wenn Standardinfos jeder per KI hat, zählt die passende Lösung." }
+          ],
+          "bleibt_bei_dir": [
+            { "text": "Vertrauen im persönlichen Gespräch", "zitat": "mich weiterempfohlen", "evidenz": "einschaetzung", "begruendung": "Empfehlungen entstehen aus Beziehung, nicht aus Text." },
+            { "text": "Verantwortung für ein Team", "zitat": "Team aufgebaut", "evidenz": "einschaetzung", "begruendung": "Führung braucht Urteil und Verantwortung." }
+          ]
+        },
+        "wege": [
+          { "titel": "Key Account Manager", "warum_passt": "Du hältst Kunden über Jahre. Genau das ist der Kern von Key Account.", "naehe": "nah", "suchbegriffe": ["Key Account Manager", "Kundenbetreuer Außendienst"], "arbeitgeber_pruefen": ["Nachweisbare Kundenbindung", "Umgang mit CRM-System", "Struktur in der Kundenplanung"] },
+          { "titel": "Customer Success Manager", "warum_passt": "Du verstehst Probleme und findest passende Lösungen, nach dem Verkauf statt davor.", "naehe": "mittel", "suchbegriffe": ["Customer Success Manager", "Kundenerfolgsmanager"], "arbeitgeber_pruefen": ["Beispiel für gelöstes Kundenproblem", "Grundlagen digitaler Produkte", "Kommunikation per Video und Chat"] },
+          { "titel": "Trainer für Vertrieb und KI-Werkzeuge", "warum_passt": "Du lernst gern Leute an und kennst den Vertriebsalltag von innen.", "naehe": "sprung", "suchbegriffe": ["Vertriebstrainer", "Trainer digitale Kompetenzen"], "arbeitgeber_pruefen": ["Eigenes Trainingskonzept", "Sicherheit im Umgang mit KI-Tools", "Erfahrung vor Gruppen"] }
+        ],
+        "luecken": [
+          { "thema": "CRM-Praxis", "warum_wichtig": "Fast jede Kundenrolle arbeitet mit CRM. Ohne Nachweis fällst du durchs Raster.", "beweisstueck": "Kostenlose CRM-Testversion: 20 erfundene Kunden anlegen, eine Pipeline bauen, Screenshot mit kurzer Erklärung.", "kurssuche": "CRM Grundlagen" },
+          { "thema": "KI im Vertrieb anwenden", "warum_wichtig": "Arbeitgeber suchen vor allem Anwender, keine Entwickler.", "beweisstueck": "Mit Copilot eine Gesprächsvorbereitung für 3 Beispielkunden erstellen und selbst prüfen. Vorher/Nachher dokumentieren.", "kurssuche": "KI im Vertrieb" }
+        ],
+        "diese_woche": {
+          "min30": "Drei Kundenbeziehungen aufschreiben: Wie lange, was hast du gelöst, wer hat dich weiterempfohlen?",
+          "h2": "Die Suchbegriffe der drei Wege in der Jobsuche eingeben und fünf Anzeigen speichern. Was wird immer wieder verlangt?",
+          "wochenende": "Ein Einarbeitungs-Leitfaden auf einer Seite: So lernst du neue Leute im Außendienst an. Das ist dein erstes Beweisstück."
+        },
+        "unsicherheit": "Ich weiß nicht, welche Produkte du verkauft hast und ob du mit Software gearbeitet hast. Das ändert, welcher Weg am nächsten liegt."
+      }
+    },
+    {
+      "id": "kasse",
+      "label": "Kassiererin, 12 Jahre",
+      "eingabe": {
+        "gemacht": "12 Jahre an der Kasse im Supermarkt. Kassieren, Kasse abrechnen, Ware auffüllen, Kunden helfen, wenn sie etwas suchen. Manchmal Schichtplan mitgemacht.",
+        "stolz": "Meine Kasse hat immer gestimmt. Und Stammkunden fragen extra nach mir.",
+        "gern": "Ordnung halten, mit Leuten sprechen, wenn es stressig wird ruhig bleiben."
+      },
+      "ergebnis": {
+        "status": "ok",
+        "koennen": [
+          { "label": "Genauigkeit mit Geld", "zitat": "Meine Kasse hat immer gestimmt", "marktsprache": "Sorgfältige Bargeld- und Kassenabrechnung, fehlerfreier Abschluss" },
+          { "label": "Kundenkontakt", "zitat": "Stammkunden fragen extra nach mir", "marktsprache": "Freundlicher, verbindlicher Kundenservice mit Stammkundenbindung" },
+          { "label": "Ruhe unter Druck", "zitat": "wenn es stressig wird ruhig bleiben", "marktsprache": "Belastbarkeit und Deeskalation im Publikumsverkehr" },
+          { "label": "Organisation", "zitat": "Schichtplan mitgemacht", "marktsprache": "Mitwirkung an Personaleinsatzplanung" }
+        ],
+        "aufgaben": {
+          "kann_ki_heute_uebernehmen": [
+            { "text": "Kassieren und Bezahlvorgang", "zitat": "Kassieren", "evidenz": "beleg", "begruendung": "Kassierer zählen absolut zu den größten erwarteten Rückgängen.", "fakt_id": "wef-decline-abs" },
+            { "text": "Kasse abrechnen", "zitat": "Kasse abrechnen", "evidenz": "einschaetzung", "begruendung": "Abrechnung läuft zunehmend automatisch im Kassensystem." }
+          ],
+          "veraendert_sich": [
+            { "text": "Schichtplanung", "zitat": "Schichtplan mitgemacht", "evidenz": "einschaetzung", "begruendung": "Software macht Vorschläge, Menschen gleichen Wünsche und Ausfälle ab." }
+          ],
+          "wird_wichtiger": [
+            { "text": "Kunden helfen und beraten", "zitat": "Kunden helfen, wenn sie etwas suchen", "evidenz": "einschaetzung", "begruendung": "Wo Kassen automatisch laufen, bleibt die Hilfe am Menschen." }
+          ],
+          "bleibt_bei_dir": [
+            { "text": "Ruhig bleiben, wenn es eskaliert", "zitat": "ruhig bleiben", "evidenz": "einschaetzung", "begruendung": "Deeskalation braucht Gespür und Präsenz." },
+            { "text": "Stammkunden binden", "zitat": "Stammkunden fragen extra nach mir", "evidenz": "einschaetzung", "begruendung": "Persönliche Bindung ist schwer zu automatisieren." }
+          ]
+        },
+        "wege": [
+          { "titel": "Kundenservice im Handel", "warum_passt": "Stammkunden fragen nach dir. Helfen und Beraten ist schon heute dein Alltag.", "naehe": "nah", "suchbegriffe": ["Kundenservice Einzelhandel", "Servicekraft Kundeninformation"], "arbeitgeber_pruefen": ["Freundlichkeit im Gespräch", "Umgang mit Beschwerden"] },
+          { "titel": "Buchhaltungs- oder Büroassistenz", "warum_passt": "Deine Kasse hat immer gestimmt. Sorgfalt mit Zahlen ist die Grundlage.", "naehe": "mittel", "suchbegriffe": ["Bürokraft Buchhaltung", "Kassenführung Filiale"], "arbeitgeber_pruefen": ["Grundkenntnisse Excel", "Sorgfalt nachweisbar", "Belege zuordnen"] },
+          { "titel": "Pflege- oder Betreuungsassistenz", "warum_passt": "Ruhe unter Druck und gern mit Menschen sprechen: Das wird in der Pflege dringend gebraucht.", "naehe": "sprung", "suchbegriffe": ["Betreuungskraft", "Pflegehelfer"], "arbeitgeber_pruefen": ["Qualifizierung als Betreuungskraft", "Einfühlungsvermögen", "Schichtbereitschaft"] }
+        ],
+        "luecken": [
+          { "thema": "Excel-Grundlagen", "warum_wichtig": "Für Büro und Buchhaltung ist Excel der erste Nachweis.", "beweisstueck": "Ein Haushaltsbuch für einen Monat in Excel mit Summen und einem Diagramm. Ausdrucken und mitnehmen.", "kurssuche": "Excel Grundkurs" },
+          { "thema": "Weg in die Betreuung klären", "warum_wichtig": "Für die Pflege braucht man meist eine anerkannte Qualifizierung.", "beweisstueck": "Einen Tag Hospitation in einer Pflegeeinrichtung vereinbaren und eine halbe Seite Erfahrungsbericht schreiben.", "kurssuche": "Betreuungskraft Qualifizierung" }
+        ],
+        "diese_woche": {
+          "min30": "Einen Beratungstermin bei der Agentur für Arbeit anfragen. Diese Seite ausgedruckt mitnehmen.",
+          "h2": "In der Jobsuche die Begriffe der drei Wege eingeben. Welcher Weg hat in deiner Nähe Angebote?",
+          "wochenende": "Das Excel-Haushaltsbuch anfangen. Das ist dein erstes Beweisstück."
+        },
+        "unsicherheit": "Ehrlich: Für Kassentätigkeit sind nahe Wege begrenzt, ein Sprung in ein anderes Feld ist oft realistischer. Was in deiner Region geht, klärt am besten die Beratung der Agentur für Arbeit."
+      }
+    },
+    {
+      "id": "pflege",
+      "label": "Pflegefachkraft mit Schichtleitung",
+      "eingabe": {
+        "gemacht": "Examinierte Pflegefachkraft, seit 9 Jahren im Krankenhaus, seit 3 Jahren Schichtleitung. Dokumentation, Übergaben, Angehörigengespräche, Einarbeitung von Azubis.",
+        "stolz": "Dass meine Schicht auch in Notlagen gut läuft und die Azubis gern zu mir kommen.",
+        "gern": "Abläufe besser machen, Wissen weitergeben, mit Angehörigen sprechen."
+      },
+      "ergebnis": {
+        "status": "ok",
+        "koennen": [
+          { "label": "Fachliche Pflege", "zitat": "Examinierte Pflegefachkraft", "marktsprache": "Examinierte Pflegefachkraft mit klinischer Berufserfahrung" },
+          { "label": "Führen unter Druck", "zitat": "meine Schicht auch in Notlagen gut läuft", "marktsprache": "Schichtleitung inkl. Krisen- und Prioritätensteuerung" },
+          { "label": "Anleiten", "zitat": "Einarbeitung von Azubis", "marktsprache": "Praxisanleitung und Onboarding von Auszubildenden" },
+          { "label": "Prozesse verbessern", "zitat": "Abläufe besser machen", "marktsprache": "Prozessoptimierung im Stationsalltag" },
+          { "label": "Schwierige Gespräche", "zitat": "Angehörigengespräche", "marktsprache": "Angehörigenkommunikation in belastenden Situationen" }
+        ],
+        "aufgaben": {
+          "kann_ki_heute_uebernehmen": [
+            { "text": "Entwürfe für Pflegedokumentation", "zitat": "Dokumentation", "evidenz": "einschaetzung", "begruendung": "Sprache zu Text und Vorlagen können Dokumentation vorbereiten. Prüfen musst du." }
+          ],
+          "veraendert_sich": [
+            { "text": "Übergaben mit digitaler Zusammenfassung", "zitat": "Übergaben", "evidenz": "einschaetzung", "begruendung": "KI kann Übergaben vorstrukturieren, die Einordnung bleibt bei dir." }
+          ],
+          "wird_wichtiger": [
+            { "text": "Pflege als wachsendes Feld", "zitat": null, "evidenz": "beleg", "begruendung": "Pflege gehört absolut zu den am stärksten wachsenden Bereichen.", "fakt_id": "wef-growth-abs" },
+            { "text": "Azubis anleiten, auch bei digitalen Werkzeugen", "zitat": "Azubis gern zu mir kommen", "evidenz": "einschaetzung", "begruendung": "Neue Werkzeuge brauchen Menschen, die sie im Alltag erklären." }
+          ],
+          "bleibt_bei_dir": [
+            { "text": "Entscheidungen in Notlagen", "zitat": "in Notlagen", "evidenz": "einschaetzung", "begruendung": "Verantwortung für Patienten bleibt beim Menschen." },
+            { "text": "Gespräche mit Angehörigen", "zitat": "mit Angehörigen sprechen", "evidenz": "einschaetzung", "begruendung": "Mitgefühl und Vertrauen sind nicht automatisierbar." }
+          ]
+        },
+        "wege": [
+          { "titel": "Stationsleitung", "warum_passt": "Du leitest Schichten schon heute, auch in Notlagen.", "naehe": "nah", "suchbegriffe": ["Stationsleitung Pflege", "Teamleitung Pflege"], "arbeitgeber_pruefen": ["Weiterbildung Leitungsfunktion", "Erfahrung Dienstplanung", "Konfliktlösung im Team"] },
+          { "titel": "Praxisanleiter", "warum_passt": "Azubis kommen gern zu dir, du gibst Wissen gern weiter.", "naehe": "nah", "suchbegriffe": ["Praxisanleiter Pflege", "Praxisanleitung"], "arbeitgeber_pruefen": ["Berufspädagogische Weiterbildung", "Anleitungskonzept"] },
+          { "titel": "Prozessmanagement / Digitalisierung Pflege", "warum_passt": "Du willst Abläufe besser machen und kennst sie von innen.", "naehe": "sprung", "suchbegriffe": ["Pflegeinformatik", "Prozessmanager Krankenhaus"], "arbeitgeber_pruefen": ["Beispiel für verbesserten Ablauf", "Grundlagen Dokumentationssoftware", "Projektarbeit"] }
+        ],
+        "luecken": [
+          { "thema": "Prozesse sichtbar machen", "warum_wichtig": "Für Prozessrollen zählt, ob du eine Verbesserung belegen kannst.", "beweisstueck": "Einen Ablauf deiner Station auf einer Seite aufzeichnen: Ist, Problem, Vorschlag. Ohne Patientendaten.", "kurssuche": "Prozessmanagement Gesundheitswesen" }
+        ],
+        "diese_woche": {
+          "min30": "Drei Situationen aufschreiben, in denen deine Schicht trotz Notlage gut lief. Was hast du entschieden?",
+          "h2": "Die Anforderungen von zwei Stellenanzeigen „Praxisanleiter“ mit deinem Können vergleichen.",
+          "wochenende": "Die Ablauf-Seite aus „Prozesse sichtbar machen“ fertigstellen."
+        },
+        "unsicherheit": "Ich kenne deine Weiterbildungen nicht. Für Leitung und Praxisanleitung sind formale Nachweise oft Pflicht."
+      }
+    },
+    { "id": "lohn", "label": "Lohnbuchhaltung, 15 Jahre", "eingabe": { "gemacht": "15 Jahre Lohn- und Gehaltsabrechnung in einem mittelständischen Betrieb. Abrechnungen, Meldungen an Krankenkassen, Fragen der Mitarbeitenden beantworten.", "stolz": "Dass bei mir nie eine Abrechnung falsch rausging, auch bei Gesetzesänderungen.", "gern": "Genau arbeiten, Regeln verstehen, Leuten erklären, warum ihr Netto so ist." } },
+    { "id": "web", "label": "Webentwickler, 8 Jahre", "eingabe": { "gemacht": "8 Jahre Webentwicklung, vor allem Frontend für Agenturkunden. Websites gebaut, Kundenwünsche umgesetzt, Bugs gefixt.", "stolz": "Ein großes Shop-Projekt, das ich fast allein gestemmt habe und das heute noch läuft.", "gern": "Knifflige Probleme lösen, neue Tools ausprobieren, mit Designern zusammenarbeiten." } },
+    { "id": "konzept", "label": "Präsentationen und Konzepte, 10 Jahre", "eingabe": { "gemacht": "10 Jahre Präsentationen und Konzepte für Geschäftsführung und Kunden erstellt. Inhalte recherchiert, verdichtet und visualisiert.", "stolz": "Dass komplizierte Themen nach meinen Folien plötzlich klar waren.", "gern": "Ordnung ins Chaos bringen, gut erklären, schöne Folien bauen." } }
+  ]
+}

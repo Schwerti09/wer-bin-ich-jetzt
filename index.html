@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wer bin ich jetzt? – Dein Können in Marktsprache. Mit Beleg.</title>
+<meta name="description" content="Übersetzt deine Berufserfahrung in die Sprache des Arbeitsmarkts. Jede Aussage mit Zitat aus deinem Text und Evidenzstufe. Ohne Konto, ohne Speicherung.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a href="#" class="brand" data-go="start">Wer bin ich jetzt?</a>
+    <div class="toggles">
+      <button type="button" id="btn-beamer" aria-pressed="false">Beamer</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <!-- START -->
+  <section id="s-start" class="screen" aria-labelledby="h-start">
+    <p class="kicker">Mit Beleg. Ohne Schönreden.</p>
+    <h1 id="h-start">Du kannst mehr, als dein Lebenslauf sagt.</h1>
+    <p class="lead">Erzähl in drei kurzen Antworten, was du bisher gemacht hast. Du bekommst dein Können in der Sprache des Arbeitsmarkts, einen ehrlichen Blick auf deine Aufgaben und drei mögliche Wege. <strong>Zu jeder Aussage siehst du, aus welchem deiner Sätze sie stammt.</strong></p>
+
+    <div class="pillars">
+      <div class="pillar"><span class="ev ev-beleg" aria-hidden="true">●</span><h2>Belegt</h2><p>Jede Aussage mit Zitat aus deinem Text und Evidenzstufe. Zahlen nur mit geprüfter Quelle.</p></div>
+      <div class="pillar"><span class="ev ev-einschaetzung" aria-hidden="true">◆</span><h2>Ehrlich</h2><p>Bewertet Aufgaben, nie dich. Sagt auch, wenn es keinen bequemen Weg gibt.</p></div>
+      <div class="pillar"><span class="ev ev-offen" aria-hidden="true">○</span><h2>Machbar</h2><p>Jede Lücke endet in einem Beweisstück, das du selbst baust. Ohne Konto.</p></div>
+    </div>
+
+    <h2 class="h3">Beispiel ansehen</h2>
+    <div id="personas" class="chips" role="list"></div>
+
+    <form id="form" class="card" novalidate>
+      <h2 class="h3">Oder erzähl selbst</h2>
+      <label for="f1">1. Was hast du beruflich gemacht?</label>
+      <textarea id="f1" maxlength="600" rows="3" placeholder="z. B. 12 Jahre Kundenberatung im Handel …"></textarea>
+      <label for="f2">2. Worauf bist du stolz?</label>
+      <textarea id="f2" maxlength="600" rows="2"></textarea>
+      <label for="f3">3. Was machst du gern?</label>
+      <textarea id="f3" maxlength="600" rows="2"></textarea>
+      <p id="pii" class="warn" role="status" aria-live="polite" hidden></p>
+      <p class="privacy">Bitte keine Namen, Adressen, Kontaktdaten und keine Angaben zu Gesundheit, Religion oder Herkunft. Deine Antworten gehen zur Auswertung an Claude (Anthropic). Wir speichern sie nicht. Das Ergebnis bleibt nur in diesem Browser.</p>
+      <button type="submit" class="primary">Übersetzen</button>
+      <p id="form-msg" class="warn" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <!-- ERGEBNIS -->
+  <section id="s-result" class="screen" hidden aria-labelledby="h-result">
+    <p class="kicker" id="r-kicker">Dein Ergebnis</p>
+    <h1 id="h-result">Dein Können in Marktsprache</h1>
+    <p class="legend"><span class="ev ev-beleg">● Beleg</span> Quelle und Datum angegeben · <span class="ev ev-einschaetzung">◆ Einschätzung</span> Schluss aus deinem Text, Begründung dabei · <span class="ev ev-offen">○ Offen</span> Datenlage dünn, bitte selbst prüfen</p>
+
+    <h2>1 · Übersetzung</h2>
+    <p class="sub">Links stehen deine Worte. Rechts, wie Arbeitgeber es nennen. Tippe auf ein Können, um es zu streichen.</p>
+    <div id="r-koennen" class="translate"></div>
+
+    <h2>2 · Aufgaben-Radar</h2>
+    <p class="sub">Es geht um Aufgaben, nicht um dich als Person. Technisch machbar heißt nicht, dass es passiert.</p>
+    <div id="r-radar" class="radar"></div>
+
+    <h2>3 · Drei Wege</h2>
+    <div class="callout" id="r-neighbor"></div>
+    <div id="r-wege" class="wege"></div>
+
+    <h2>4 · Lücke → Beweisstück</h2>
+    <p class="sub">Ein Kurs zeigt, dass du etwas gelernt hast. Ein Beweisstück zeigt, dass du es kannst.</p>
+    <div id="r-luecken"></div>
+
+    <h2>5 · Diese Woche</h2>
+    <ol id="r-woche" class="woche"></ol>
+
+    <div class="card unsure"><h3>Was ich nicht beurteilen kann</h3><p id="r-unsicher"></p></div>
+
+    <div class="actions">
+      <button type="button" class="primary" id="btn-print">Können-Karte drucken / als PDF</button>
+      <button type="button" id="btn-again">Neu starten</button>
+    </div>
+  </section>
+
+  <!-- FAKTEN -->
+  <section id="s-facts" aria-labelledby="h-facts" class="facts">
+    <h2 id="h-facts">Faktenlage <small id="facts-stand"></small></h2>
+    <ul id="facts-list"></ul>
+    <p class="note">Das sind Erwartungen großer Arbeitgeber, keine Prognose für dich persönlich.</p>
+    <h3>Selbst prüfen</h3>
+    <ul class="links">
+      <li><a href="https://www.mein-now.de/new-plan" rel="noopener" target="_blank">mein NOW / New Plan (Bundesagentur für Arbeit)</a></li>
+      <li><a href="https://job-futuromat.iab.de/" rel="noopener" target="_blank">Job-Futuromat (IAB)</a></li>
+      <li><a href="https://www.arbeitsagentur.de/jobsuche/" rel="noopener" target="_blank">Jobsuche der Bundesagentur für Arbeit</a></li>
+      <li><a href="https://europass.europa.eu/de" rel="noopener" target="_blank">Europass</a></li>
+    </ul>
+  </section>
+
+  <!-- PRINT-KARTE -->
+  <section id="print-card" class="print-only" aria-hidden="true"></section>
+</main>
+
+<footer class="foot wrap">
+  <p>Jede Aussage zeigt, woher sie kommt. Wo wir etwas nicht wissen, sagen wir es.</p>
+  <p class="small">Prototyp. Jobtitel und Radar schreibt eine KI. Sie kann falsch liegen. Prüfe Quellen, Anzeigen und Kurse selbst, bevor du etwas entscheidest oder buchst. · <a href="impressum.html">Impressum &amp; Datenschutz</a></p>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
