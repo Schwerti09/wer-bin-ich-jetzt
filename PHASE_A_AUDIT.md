@@ -215,7 +215,7 @@ Ausgeführt mit Node.js v22.16.0 auf einer lokalen Kopie, deren relevante Git-Bl
 ## 7. Umsetzungsstand des ersten Härtungspakets
 
 **Arbeits-Branch:** `hardening/phase-a-bundle`  
-**Status:** in Arbeit; nicht in `main` übernommen und nicht deployed.
+**Status:** Implementierung auf dem Arbeits-Branch vorbereitet; nicht in `main` übernommen und nicht deployed.
 
 Bereits vorbereitet:
 - Pauschale Aussagen wie „Wir speichern sie nicht“ aus Startseite und Datenschutz-Kurztext entfernt. Der Datenfluss zu Netlify und Anthropic sowie die noch nicht verifizierten Anbieter-Aufbewahrungsbedingungen werden ausdrücklich benannt.
@@ -232,8 +232,8 @@ Noch offen:
 - Das Impressum bleibt unvollständig, bis die echten Betreiberangaben vorliegen.
 - Netlify-Kontoeinstellungen, Tarif, Funktion-Rate-Limit-Unterstützung im konkreten Site-Kontext, Logs und Provider-Verträge sind nicht zugänglich/verifiziert.
 - Es gibt noch keine harte monatliche Anthropic-Ausgabensperre. Diese muss im Anthropic-/Netlify-Konto oder über ein geeignetes Budget-/Monitoring-Verfahren eingerichtet werden.
-- Vollständige Browser-/Mobiltests und tatsächliche Testausführung stehen aus.
-- Vor Merge muss der komplette Branch mit Node.js geprüft werden; bei Fehlern wird nicht deployed.
+- Die Regeltest-Datei wurde im V8-Prüfumfeld mit den aus GitHub gelesenen Dateien ausgeführt; Ergebnis: alle Regel-Checks grün. Zusätzlich wurden Frontend-/Function-Syntax und beide JSON-Dateien geprüft. Der exakte lokale Befehl `node tests/regeln.mjs` sowie Browser-/Mobiltests stehen noch aus.
+- Vor Merge muss der komplette Branch lokal mit Node.js geprüft werden; bei Fehlern wird nicht deployed. Rate-Limit und Request-Streaming müssen anschließend in der Netlify-Runtime verifiziert werden.
 
 
 ---
