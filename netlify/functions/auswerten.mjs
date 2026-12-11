@@ -34,13 +34,52 @@ ${FAKTEN}
 
 const json = (status, obj) => new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 const str = (v, max) => typeof v === "string" ? v.slice(0, max) : "";
+const MAX_BODY_BYTES = 8192;
+const MAX_FIELD_CHARS = 600;
+const normalizeQuote = (value) => String(value).normalize("NFC").toLocaleLowerCase("de-DE").replace(/\\s+/g, " ").trim();
+
+async function readLimitedBody(req) {
+  const type = req.headers.get("content-type") || "";
+  if (!/^application\\/json(?:\\s*;|$)/i.test(type)) {
+    const error = new Error("content_type"); error.status = 415; throw error;
+  }
+  const declared = Number(req.headers.get("content-length"));
+  if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) {
+    const error = new Error("body_too_large"); error.status = 413; throw error;
+  }
+  if (!req.body) { const error = new Error("empty_body"); error.status = 400; throw error; }
+  const reader = req.body.getReader();
+  const chunks = [];
+  let size = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > MAX_BODY_BYTES) {
+        await reader.cancel();
+        const error = new Error("body_too_large"); error.status = 413; throw error;
+      }
+      chunks.push(value);
+    }
+  } finally { reader.releaseLock(); }
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+  try { return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)); }
+  catch { const error = new Error("invalid_json"); error.status = 400; throw error; }
+}
 const NUM = /\d+([.,]\d+)?\s?(%|Prozent|Mio\.?|Millionen)/gi;
 const noNums = (s) => s.replace(NUM, "[Zahl entfernt]");
 
 function clean(r, quelle) {
   if (r?.status === "zu_wenig") return { status: "zu_wenig", rueckfrage: str(r.rueckfrage, 240) || "Erzähl bitte etwas mehr über deine Arbeit." };
   if (r?.status !== "ok") throw new Error("schema");
-  const inText = (z) => (typeof z === "string" && z && quelle.toLowerCase().includes(z.toLowerCase().slice(0, 25)) ? z.slice(0, 100) : null);
+  const sourceNormalized = normalizeQuote(quelle);
+  const inText = (z) => {
+    if (typeof z !== "string" || !z.trim() || z.length > 100) return null;
+    return sourceNormalized.includes(normalizeQuote(z)) ? z.trim() : null;
+  };
   const aufgabe = (a) => {
     const zitat = inText(a.zitat);
     let ev = ["beleg", "einschaetzung", "offen"].includes(a.evidenz) ? a.evidenz : "offen";
@@ -52,7 +91,12 @@ function clean(r, quelle) {
   const A = r.aufgaben || {};
   const out = {
     status: "ok",
-    koennen: arr(r.koennen, 6).map((k) => ({ label: str(k.label, 40), zitat: inText(k.zitat), marktsprache: noNums(str(k.marktsprache, 160)) })),
+    koennen: arr(r.koennen, 6, 3).map((k) => {
+      if (!k || typeof k !== "object") throw new Error("schema");
+      const label = str(k.label, 40).trim(), marktsprache = noNums(str(k.marktsprache, 160)).trim();
+      if (!label || !marktsprache) throw new Error("schema");
+      return { label, zitat: inText(k.zitat), marktsprache };
+    }),
     aufgaben: {
       kann_ki_heute_uebernehmen: arr(A.kann_ki_heute_uebernehmen, 4).map(aufgabe),
       veraendert_sich: arr(A.veraendert_sich, 4).map(aufgabe),
@@ -65,12 +109,18 @@ function clean(r, quelle) {
       suchbegriffe: arr(w.suchbegriffe, 3).map((s) => str(s, 40)).filter(Boolean),
       arbeitgeber_pruefen: arr(w.arbeitgeber_pruefen, 3).map((s) => str(s, 100)).filter(Boolean),
     })),
-    luecken: arr(r.luecken, 3).map((l) => ({ thema: str(l.thema, 60), warum_wichtig: noNums(str(l.warum_wichtig, 160)), beweisstueck: str(l.beweisstueck, 160), kurssuche: str(l.kurssuche, 60) })),
+    luecken: arr(r.luecken, 3, 1).map((l) => {
+      if (!l || typeof l !== "object") throw new Error("schema");
+      const thema = str(l.thema, 60).trim(), warum_wichtig = noNums(str(l.warum_wichtig, 160)).trim();
+      const beweisstueck = str(l.beweisstueck, 160).trim(), kurssuche = str(l.kurssuche, 60).trim();
+      if (!thema || !warum_wichtig || !beweisstueck || !kurssuche) throw new Error("schema");
+      return { thema, warum_wichtig, beweisstueck, kurssuche };
+    }),
     diese_woche: { min30: str(r.diese_woche?.min30, 160), h2: str(r.diese_woche?.h2, 160), wochenende: str(r.diese_woche?.wochenende, 200) },
     unsicherheit: str(r.unsicherheit, 240),
     _prompt_version: PROMPT_VERSION,
   };
-  if (out.koennen.length < 3 || out.wege.length !== 3 || out.wege.some((w) => !w.suchbegriffe.length) || !out.luecken.length) throw new Error("schema");
+  if (out.wege.length !== 3 || !out.wege.some((w) => w.naehe === "nah") || !out.wege.some((w) => w.naehe === "sprung")) throw new Error("schema");
   return out;
 }
 
@@ -78,8 +128,8 @@ async function callClaude(messages) {
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: MODEL, max_tokens: 2500, temperature: 0.3, system: SYSTEM, messages }),
-    signal: AbortSignal.timeout(25000),
+    body: JSON.stringify({ model: MODEL, max_tokens: 1800, temperature: 0.3, system: SYSTEM, messages }),
+    signal: AbortSignal.timeout(20000),
   });
   if (!res.ok) throw new Error("upstream " + res.status); // Status ja, Inhalt nie loggen (R5)
   const d = await res.json();
@@ -110,5 +160,5 @@ export default async (req) => {
   }
 };
 
-export const config = { path: "/api/auswerten" };
+export const config = { path: "/api/auswerten", rateLimit: { windowLimit: 5, windowSize: 60, aggregateBy: ["ip", "domain"] } };
 export { clean };
