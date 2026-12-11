@@ -6,7 +6,7 @@ const PROMPT_VERSION = "v2.2";
 const MODEL = process.env.ANTHROPIC_MODEL;
 const FACT_IDS = new Set(facts.facts.map((f) => f.id));
 const SKILL_TREND_FACTS = new Set(["wef-skills-gap-96", "wef-bridge-skills", "wef-ai-literacy"]);
-const FAKTEN = facts.facts.map((f) => \`\${f.id}: \${f.kurz}\`).join("\n");
+const FAKTEN = facts.facts.map((f) => \`${f.id}: ${f.kurz}\`).join("\n");
 const MAX_BODY_BYTES = 8192;
 const MAX_FIELD_CHARS = 600;
 
@@ -31,7 +31,7 @@ Schema:
 "luecken":[{"thema":"","warum_wichtig":"","beweisstueck":"","kurssuche":""}],
 "diese_woche":{"min30":"","h2":"","wochenende":""},"unsicherheit":""}
 Verfügbare Fakten:
-\${FAKTEN}\`;
+${FAKTEN}\`;
 
 const json = (status, obj) => new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 const str = (v, max) => typeof v === "string" ? v.slice(0, max) : "";
