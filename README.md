@@ -24,6 +24,7 @@ Danach den aktuellen Branch, Commit, vorhandene Änderungen, betroffene Quellcod
 | Live-Auswertung (Claude) mit Validator | netlify/functions/auswerten.mjs → /api/auswerten |
 | Regel-Checks | node tests/regeln.mjs |
 | Projektzielbild 2035 und Monetarisierung | MASTERPLAN_2035_MONETARISIERUNG.md |
+| Phase-A-Bestandsaufnahme und Sicherheits-Backlog | PHASE_A_AUDIT.md |
 | Agentenregeln und Projektgedächtnis | AGENTS.md, cpt.md |
 
 Die Beispiele laufen ohne Server und ohne API-Key. Eigene Eingaben brauchen die Live-Auswertung.
