@@ -78,7 +78,7 @@ function clean(r, quelle) {
   const sourceNormalized = normalizeQuote(quelle);
   const inText = (z) => {
     if (typeof z !== "string" || !z.trim() || z.length > 100) return null;
-    return sourceNormalized.includes(normalizeQuote(z)) ? z.trim() : null;
+    const quote = z.trim();\n    if (quote.split(/\\s+/).length > 12) return null;\n    return sourceNormalized.includes(normalizeQuote(quote)) ? quote : null;
   };
   const aufgabe = (a) => {
     const zitat = inText(a.zitat);
