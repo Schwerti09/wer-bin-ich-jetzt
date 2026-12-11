@@ -28,7 +28,7 @@ for (const p of demo.personas) {
 const html = readFileSync("index.html", "utf8") + readFileSync("assets/app.js", "utf8");
 const legal = readFileSync("impressum.html", "utf8");
 if (/fällt (eher )?weg/i.test(html)) bad("UI enthält „fällt weg“ (R7)");
-if (!/Claude \(Anthropic\)/.test(html)) bad("Datenschutztext nennt Provider nicht (R3)");
+if (!/Anthropic \\(Claude\\)/.test(html)) bad("Datenschutztext nennt Provider nicht (R3)");
 if (!/Anthropic Messages API \\(Claude\\)/.test(legal)) bad("Impressum nennt den KI-Anbieter nicht");
 if (/Wir speichern sie nicht|schreiben sie nicht in Logs/.test(legal)) bad("Impressum enthält weiterhin eine pauschale Nicht-Speicherzusage");
 if (!/Netlify Function/.test(legal) || !/Speicher- und Löschfristen/.test(legal)) bad("Datenschutzentwurf erklärt Provider-Verarbeitung unvollständig");
