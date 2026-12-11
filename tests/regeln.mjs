@@ -26,6 +26,7 @@ for (const p of demo.personas) {
   if (JSON.stringify(r).includes("fällt weg")) bad(`${p.id}: verbotene Formulierung (R7)`);
 }
 const html = readFileSync("index.html", "utf8") + readFileSync("assets/app.js", "utf8");
+const legal = readFileSync("impressum.html", "utf8");
 if (/fällt (eher )?weg/i.test(html)) bad("UI enthält „fällt weg“ (R7)");
 if (!/Claude \(Anthropic\)/.test(html)) bad("Datenschutztext nennt Provider nicht (R3)");
 const fn = readFileSync("netlify/functions/auswerten.mjs", "utf8");
