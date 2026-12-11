@@ -234,3 +234,20 @@ Noch offen:
 - Es gibt noch keine harte monatliche Anthropic-Ausgabensperre. Diese muss im Anthropic-/Netlify-Konto oder über ein geeignetes Budget-/Monitoring-Verfahren eingerichtet werden.
 - Vollständige Browser-/Mobiltests und tatsächliche Testausführung stehen aus.
 - Vor Merge muss der komplette Branch mit Node.js geprüft werden; bei Fehlern wird nicht deployed.
+
+
+---
+
+## 7. Umsetzungsstand Härtungspaket — 11.12.2026
+
+Die folgenden Änderungen wurden auf dem Arbeits-Branch `hardening/phase-a-bundle` vorbereitet. Sie sind **nicht** auf `main` übernommen und nicht produktiv deployed.
+
+- Zitatprüfung: vollständiges Zitat statt nur der ersten 25 Zeichen; Zitate mit mehr als 12 Wörtern werden verworfen.
+- KI-Ausgabe: strengere Pflichtfeld-, Mengen- und Längenprüfungen; Korrektur-Retry entfernt, damit eine Analyse höchstens einen Anthropic-Aufruf auslöst.
+- Eingaben: JSON-Content-Type, rohe Request-Byte-Grenze von 8 KiB, maximal 600 Zeichen pro Feld und Gesamtlänge begrenzt.
+- Rate-Limit: Netlify Function Config mit 5 Anfragen je IP/Domain innerhalb von 60 Sekunden. Laut Netlify-Dokumentation wird die Regel beim Deploy validiert; Aktivierung muss im Deploy-Log geprüft werden. Die Regel begrenzt einzelne IPs, ist aber keine absolute globale Monatskostenobergrenze.
+- Evidenz: Fakten zur Berufsprognose werden nicht als Beleg für die technische Automatisierbarkeit einer einzelnen Aufgabe verwendet. Demo-Beispiele entsprechend angepasst.
+- Datenschutz: Startseite benennt die Übermittlung an Netlify und Anthropic und behauptet keine anbieterübergreifende Nicht-Speicherung. Das Impressum/Datenschutz-Dokument bleibt bis zur Ergänzung echter Betreiber- und Vertragsangaben ein unvollständiger Entwurf.
+- Tests: Ein Regressionstest für erfundene Zitat-Enden wurde ergänzt. Beim ersten Durchsehen wurde festgestellt, dass `process.exit()` vor dem neuen Testblock stand; der Testlauf wurde deshalb so korrigiert, dass alle Prüfungen tatsächlich ausgeführt werden.
+
+**Noch nicht nachgewiesen:** Node-Testlauf auf dem vollständigen Branch, Live-Deploy, Netlify-Deploy-Log, Anthropic-Budget-/Warnlimits, Vertrags-/Aufbewahrungseinstellungen und rechtliche Freigabe. Bis diese Punkte geprüft sind, ist das Paket keine Live-Freigabe.
